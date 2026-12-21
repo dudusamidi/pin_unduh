@@ -1,0 +1,7 @@
+services:
+  pinterest-downloader:
+    build: .
+    container_name: pinterest-video-downloader
+    ports:
+      - "${PORT:-8080}:8000"
+    restart: unless-stopped

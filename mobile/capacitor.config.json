@@ -1,0 +1,8 @@
+{
+  "appId": "com.example.pindl",
+  "appName": "PinDL",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

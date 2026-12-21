@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#e60023" />
+  <title>Pinterest Video Downloader</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="badge">Docker Web App</div>
+      <h1>Pinterest Video Downloader</h1>
+      <p class="subtitle">Tempel link video Pinterest (<code>pinterest.com/pin/...</code> atau <code>pin.it/...</code>) untuk melihat preview dan mengunduh MP4.</p>
+    </header>
+
+    <section class="card">
+      <form id="url-form" class="input-group">
+        <div class="input-wrap">
+          <input
+            type="url"
+            id="pin-url"
+            placeholder="https://www.pinterest.com/pin/123456789/"
+            autocomplete="off"
+            required
+          />
+          <button type="button" id="paste-btn" class="icon-btn" title="Tempel dari clipboard">Tempel</button>
+          <button type="button" id="clear-btn" class="icon-btn" title="Bersihkan">Hapus</button>
+        </div>
+        <button type="submit" id="fetch-btn" class="primary-btn">
+          <span class="btn-text">Cek Video</span>
+          <span class="spinner hidden" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <div id="error-box" class="alert error hidden" role="alert"></div>
+
+      <div id="result-card" class="result hidden">
+        <div class="thumb-wrap">
+          <img id="video-thumb" src="" alt="Thumbnail video Pinterest" />
+          <video id="video-player" controls playsinline class="hidden"></video>
+        </div>
+        <div class="meta">
+          <h2 id="video-title"></h2>
+          <p id="video-details" class="details"></p>
+
+          <div class="download-controls">
+            <label for="format-select">Kualitas / Format:</label>
+            <select id="format-select"></select>
+            <button type="button" id="preview-btn" class="preview-btn">
+              <span class="btn-text">Putar Preview</span>
+              <span class="spinner hidden" aria-hidden="true"></span>
+            </button>
+            <button type="button" id="download-btn" class="download-btn">
+              <span class="btn-text">Download MP4</span>
+              <span class="spinner hidden" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p id="download-status" class="status-text hidden"></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Pastikan Anda hanya mengunduh konten yang memiliki izin penggunaan.</p>
+    </footer>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
